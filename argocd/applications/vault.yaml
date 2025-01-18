@@ -14,3 +14,5 @@ spec:
     path: argocd/manifests/vault
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
+  syncPolicy:
+    automated: {}
