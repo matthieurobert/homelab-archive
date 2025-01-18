@@ -14,6 +14,11 @@ spec:
     chart: victoria-metrics-single
     repoURL: https://victoriametrics.github.io/helm-charts/
     targetRevision: 0.13.6
+    helm:
+      valuesObject:
+        server:
+          persistentVolume:
+            storageClassName: openebs-hostpath
   syncPolicy:
     automated: {}
     syncOptions:
