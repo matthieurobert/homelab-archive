@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  destination:
+    namespace: argocd
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    repoURL: https://argoproj.github.io/argo-helm
+    chart: argo-cd
+    targetRevision: 7.7.16
+    helm:
+      valuesObject:
+        server:
+          ingress:
+            enabled: true
+            ingressClassName: nginx
+            hostname: argocd.saynlab.mrobert.fr
+            tls: false
+            extraTls:
+            - hosts:
+              - argocd.saynlab.mrobert.fr
+              secretName: argocd.saynlab.mrobert.fr-tls
+            annotations:
+              cert-manager.io/cluster-issuer: letsencrypt-prod
+              external-dns.alpha.kubernetes.io/hostname: argocd.saynlab.mrobert.fr
+              # nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+              nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+              
