@@ -4,7 +4,7 @@ metadata:
   name: victoria-metrics-single
   namespace: argocd
   annotations:
-    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   destination:
     namespace: victoria-metrics
@@ -19,6 +19,8 @@ spec:
         server:
           persistentVolume:
             storageClassName: openebs-hostpath
+          scrape:
+            enabled: true
   syncPolicy:
     automated: {}
     syncOptions:
