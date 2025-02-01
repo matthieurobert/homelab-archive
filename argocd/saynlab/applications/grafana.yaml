@@ -33,7 +33,7 @@ spec:
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: argocd/manifests/grafana
+    path: argocd/saynlab/manifests/grafana
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
   syncPolicy:

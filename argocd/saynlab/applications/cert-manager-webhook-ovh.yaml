@@ -35,7 +35,7 @@ spec:
               consumerKeyRef:
                 name: ovh-api
                 key: consumer_key
-  - path: argocd/manifests/cert-manager-ovh
+  - path: argocd/saynlab/manifests/cert-manager-ovh
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
   syncPolicy:

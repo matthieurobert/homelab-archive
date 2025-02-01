@@ -18,7 +18,7 @@ spec:
       valuesObject:
         apiServerProxyConfig:
           mode: "true"
-  - path: argocd/manifests/tailscale-operator
+  - path: argocd/saynlab/manifests/tailscale-operator
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
   syncPolicy:
