@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: external-dns
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  destination:
+    namespace: external-dns
+    server: https://kubernetes.default.svc
+  project: default
+  sources:
+  - chart: external-dns
+    repoURL: https://kubernetes-sigs.github.io/external-dns
+    targetRevision: 1.15.0
+    helm:
+      valuesObject:
+        txtOwnerId: "ybCsgk4CjapXFsRYLQB3kkAJtAonmiYqb5pqmrtF"
+        provider:
+          name: ovh
+        env:
+          - name: OVH_APPLICATION_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ovh-api
+                key: application_key
+          - name: OVH_APPLICATION_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: ovh-api
+                key: application_secret
+          - name: OVH_CONSUMER_KEY
+            valueFrom:
+              secretKeyRef:
+                name: ovh-api
+                key: consumer_key
+        policy: sync
+  - path: argocd/everest/manifests/external-dns
+    repoURL: https://github.com/matthieurobert/homelab.git
+    targetRevision: main
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      
