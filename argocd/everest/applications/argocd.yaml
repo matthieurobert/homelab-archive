@@ -28,7 +28,6 @@ spec:
               secretName: argocd.everest.mrobert.fr-tls
             annotations:
               cert-manager.io/cluster-issuer: letsencrypt-prod
-              external-dns.alpha.kubernetes.io/hostname: argocd.everest.mrobert.fr
               # nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
               nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
   syncPolicy:
