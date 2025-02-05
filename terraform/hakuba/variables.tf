@@ -13,6 +13,7 @@ variable "instances" {
     username = string
     k8s_role = string
     ipv4 = string
+    ipv4_gateway = string
     ipv6 = string
   }))
   default = [
@@ -26,6 +27,7 @@ variable "instances" {
       username = "ubuntu"
       k8s_role = "controller+worker"
       ipv4 = "192.168.1.61"
+      ipv4_gateway = "192.168.1.1"
       ipv6 = "dhcp"
     }
   ]
@@ -39,4 +41,28 @@ variable "proxmox_username" {
 variable "proxmox_password" {
   type = string
   default = "root"
+}
+
+variable "ovh_application_key" {
+  type = string
+}
+
+variable "ovh_application_secret" {
+  type = string
+}
+
+variable "ovh_consumer_key" {
+  type = string
+}
+
+variable "tailscale_client_id" {
+  type = string
+}
+
+variable "tailscale_client_secret" {
+  type = string
+}
+
+variable "repo_token" {
+  type = string
 }

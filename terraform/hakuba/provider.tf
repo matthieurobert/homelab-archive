@@ -30,20 +30,20 @@ provider "proxmox" {
   password = var.proxmox_password
 }
 
-# provider "helm" {
-#   kubernetes {
-#     host     = k0sctl_config.saynlab.kube_host
+provider "helm" {
+  kubernetes {
+    host     = module.k0sctl.host
 
-#     client_certificate     = k0sctl_config.saynlab.client_cert
-#     client_key             = k0sctl_config.saynlab.private_key
-#     cluster_ca_certificate = k0sctl_config.saynlab.ca_cert
-#   }
-# }
+    client_certificate     = module.k0sctl.client_cert
+    client_key             = module.k0sctl.client_key
+    cluster_ca_certificate = module.k0sctl.ca_cert
+  }
+}
 
-# provider "kubernetes" {
-#   host     = k0sctl_config.saynlab.kube_host
+provider "kubernetes" {
+  host     = module.k0sctl.host
 
-#   client_certificate     = k0sctl_config.saynlab.client_cert
-#   client_key             = k0sctl_config.saynlab.private_key
-#   cluster_ca_certificate = k0sctl_config.saynlab.ca_cert
-# }
+  client_certificate     = module.k0sctl.client_cert
+  client_key             = module.k0sctl.client_key
+  cluster_ca_certificate = module.k0sctl.ca_cert
+}

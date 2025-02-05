@@ -80,7 +80,7 @@ resource "proxmox_virtual_environment_vm" "vms" {
     ip_config {
       ipv4 {
         address = "${each.value.ipv4}/24"
-        gateway = "192.168.1.1"
+        gateway = each.value.ipv4 == "dhcp" ? "" : each.value.ipv4_gateway
       }
       ipv6 {
         address = each.value.ipv6
