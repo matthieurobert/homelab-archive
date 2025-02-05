@@ -1,0 +1,28 @@
+# apiVersion: argoproj.io/v1alpha1
+# kind: Application
+# metadata:
+#   name: victoria-metrics-single
+#   namespace: argocd
+#   annotations:
+#     argocd.argoproj.io/sync-wave: "0"
+# spec:
+#   destination:
+#     namespace: victoria-metrics
+#     server: https://kubernetes.default.svc
+#   project: default
+#   source:
+#     chart: victoria-metrics-single
+#     repoURL: https://victoriametrics.github.io/helm-charts/
+#     targetRevision: 0.13.6
+#     helm:
+#       valuesObject:
+#         server:
+#           persistentVolume:
+#             storageClassName: openebs-hostpath
+#           scrape:
+#             enabled: true
+#   syncPolicy:
+#     automated: {}
+#     syncOptions:
+#       - CreateNamespace=true
+      
