@@ -39,3 +39,4 @@ terraform.rc
 talab/controlplane.yaml
 talab/worker.yaml
 talab/talosconfig
+talab/secrets
