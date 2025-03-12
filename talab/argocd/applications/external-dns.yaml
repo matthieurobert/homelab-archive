@@ -36,7 +36,7 @@ spec:
                 name: ovh-api
                 key: consumer_key
         policy: sync
-  - path: argocd/hakuba/manifests/external-dns
+  - path: talab/argocd/manifests/external-dns
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
   syncPolicy:
