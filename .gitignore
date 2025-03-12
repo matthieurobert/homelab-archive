@@ -35,3 +35,8 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+talab/controlplane.yaml
+talab/worker.yaml
+talab/talosconfig
+talab/secrets

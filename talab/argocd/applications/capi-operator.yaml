@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: capi-operator
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  destination:
+    namespace: capi-operator-system
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    chart: cluster-api-operator
+    repoURL: https://kubernetes-sigs.github.io/cluster-api-operator
+    targetRevision: v0.17.0
+    helm:
+      valuesObject:
+        infrastructure: proxmox
+        ipam: in-cluster
+        controlPlane: talos
+        bootstrap: talos
+        configSecret:
+          name: proxmox-creds
+          namespace: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      
