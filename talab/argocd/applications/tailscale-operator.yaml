@@ -19,7 +19,7 @@ spec:
         apiServerProxyConfig:
           mode: "true"
         operatorConfig:
-          hostname: "hakuba-tailscale-operator"
+          hostname: "talab-tailscale-operator"
   - path: talab/argocd/manifests/tailscale-operator
     repoURL: https://github.com/matthieurobert/homelab.git
     targetRevision: main
