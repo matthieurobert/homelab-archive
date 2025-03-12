@@ -1,3 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tailscale
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -13,7 +20,7 @@ spec:
   sources:
   - chart: tailscale-operator
     repoURL: https://pkgs.tailscale.com/helmcharts
-    targetRevision: 1.78.3
+    targetRevision: 1.80.3
     helm:
       valuesObject:
         apiServerProxyConfig:
