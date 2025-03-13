@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kube-prometheus-stack
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  destination:
+    namespace: kube-prometheus-stack
+    server: https://kubernetes.default.svc
+  project: default
+  sources:
+  - chart: kube-prometheus-stack
+    repoURL: https://prometheus-community.github.io/helm-charts
+    targetRevision: 69.8.2
+    helm:
+      valuesObject:
+        grafana:
+          ingress:
+            enabled: true
+            annotations:
+              cert-manager.io/cluster-issuer: letsencrypt-prod
+              external-dns.alpha.kubernetes.io/hostname: grafana.talab.mrobert.fr
+            hosts:
+              - grafana.talab.mrobert.fr
+            tls:
+              - secretName: grafana.talab.mrobert.fr-tls
+                hosts:
+                  - grafana.talab.mrobert.fr
+          persistence:
+            enabled: true
+            size: 10Gi
+            storageClassName: openebs-hostpath
+  - path: talab/argocd/manifests/kube-prometheus-stack
+    repoURL: https://github.com/matthieurobert/homelab.git
+    targetRevision: main
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - ServerSideApply=true
+      

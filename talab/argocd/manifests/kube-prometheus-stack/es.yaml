@@ -1,0 +1,12 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: grafana-creds
+  namespace: kube-prometheus-stack
+spec:
+  secretStoreRef:
+    name: k8s-vault-store
+    kind: ClusterSecretStore
+  dataFrom:
+  - extract:
+      key: grafana-creds
