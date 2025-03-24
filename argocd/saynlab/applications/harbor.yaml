@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: harbor
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  destination:
+    namespace: harbor
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    repoURL: https://helm.goharbor.io
+    chart: harbor
+    targetRevision: v1.16.2
+    helm:
+      valuesObject:
+        expose:
+          ingress:
+            hosts:
+              core: harbor.saynlab.mrobert.fr
+            className: nginx
+            annotations:
+              cert-manager.io/cluster-issuer: letsencrypt-prod
+              external-dns.alpha.kubernetes.io/hostname: harbor.saynlab.mrobert.fr
+        externalURL: https://harbor.saynlab.mrobert.fr
+        persistence:
+          persistentVolumeClaim:
+            registry:
+              storageClass: openebs-hostpath
+            jobservice:
+              jobLog:
+                storageClass: openebs-hostpath
+            database:
+              storageClass: openebs-hostpath
+            redis:
+              storageClass: openebs-hostpath
+            trivy:
+              storageClass: openebs-hostpath
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
