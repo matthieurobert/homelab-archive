@@ -5,6 +5,7 @@ services:
     hostname: k0s-controller
     privileged: true
     network_mode: bridge
+    command: k0s controller --enable-worker --no-taints
     ports:
       - 6443:6443
     volumes:
