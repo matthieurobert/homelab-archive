@@ -8,8 +8,8 @@ services:
     ports:
       - 6443:6443
     volumes:
-      - /var/lib/k0s # this is where k0s stores its data
-      - /var/log/pods # this is where k0s stores pod logs
+      - k0s-controller-data:/var/lib/k0s # this is where k0s stores its data
+      - k0s-controller-logs:/var/log/pods # this is where k0s stores pod logs
       - /dev/kmsg:/dev/kmsg:ro # required by kubelets OOM watcher
     tmpfs:
       - /run # this is where k0s stores runtime data
@@ -23,6 +23,10 @@ services:
     configs:
       - source: k0s.yaml
         target: /etc/k0s/k0s.yaml
+
+volumes:
+  k0s-controller-data:
+  k0s-controller-logs:
 
 configs:
   k0s.yaml:
