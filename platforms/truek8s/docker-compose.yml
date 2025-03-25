@@ -40,6 +40,9 @@ configs:
           enabled: false
         storage:
           type: kine
+        api:
+          sans:
+            - 192.168.1.99
         extensions:
           helm:
             repositories:
