@@ -1,0 +1,66 @@
+services:
+  k0s-controller:
+    image: docker.io/k0sproject/k0s:v1.32.2-k0s.0
+    container_name: k0s-controller
+    hostname: k0s-controller
+    network_mode: bridge
+    ports:
+      - 6443:6443
+    volumes:
+      - /var/lib/k0s # this is where k0s stores its data
+      - /var/log/pods # this is where k0s stores pod logs
+      - /dev/kmsg:/dev/kmsg:ro # required by kubelets OOM watcher
+    tmpfs:
+      - /run # this is where k0s stores runtime data
+    cap_add:
+     - sys_admin
+     - net_admin
+     - sys_ptrace
+     - sys_resource
+    device_cgroup_rules:
+      - c 1:11 r # required by kubelets OOM watcher
+    configs:
+      - source: k0s.yaml
+        target: /etc/k0s/k0s.yaml
+
+configs:
+  k0s.yaml:
+    content: |
+      apiVersion: k0s.k0sproject.io/v1beta1
+      kind: ClusterConfig
+      metadata:
+        name: k0s
+      spec:
+        telemetry:
+          enabled: false
+        storage:
+          type: kine
+        extensions:
+          helm:
+            repositories:
+              - name: jetstack
+                url: https://charts.jetstack.io
+              - name: cluster-api
+                url: https://kubernetes-sigs.github.io/cluster-api-operator
+            charts:
+              - name: cert-manager
+                chartname: jetstack/cert-manager
+                version: 1.16.3
+                namespace: cert-manager
+                order: 1
+                values: |
+                  installCRDs: true
+              - name: cluster-api-operator
+                chartname: cluster-api/cluster-api-operator
+                version: v0.17.0
+                namespace: capi-operator-system
+                order: 2
+                values: |
+                  infrastructure: proxmox
+                  ipam: in-cluster
+                  controlPlane: talos
+                  bootstrap: talos
+                  configSecret:
+                    name: proxmox-creds
+                    namespace: default
+      
