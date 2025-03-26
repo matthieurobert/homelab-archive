@@ -10,7 +10,7 @@ spec:
     storageClass: openebs-hostpath
   bootstrap:
     initdb:
-      database: registry
+      database: harbor
       owner: harbor
       secret:
         name: creds-harbor
