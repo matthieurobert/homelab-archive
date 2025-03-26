@@ -37,8 +37,8 @@ spec:
     template:
       engineVersion: v2
       data:
-        CONSOLE_ACCESS_KEY: {{ .accessKey }}
-        CONSOLE_SECRET_KEY: {{ .secretKey }} 
+        CONSOLE_ACCESS_KEY: "{{ .accessKey }}"
+        CONSOLE_SECRET_KEY: "{{ .secretKey }}" 
   data:
     - secretKey: secretKey
       remoteRef:
