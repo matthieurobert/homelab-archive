@@ -10,16 +10,14 @@ spec:
     storageClass: openebs-hostpath
   bootstrap:
     initdb:
-      database: harbor
+      database: registry
       owner: harbor
       secret:
         name: creds-harbor
       postInitApplicationSQL:
         - CREATE DATABASE notaryserver;
         - CREATE DATABASE notarysigner;
-        - CREATE DATABASE registry ENCODING 'UTF8';
         - CREATE DATABASE clair;
         - GRANT ALL PRIVILEGES ON DATABASE notaryserver TO harbor;
         - GRANT ALL PRIVILEGES ON DATABASE notarysigner TO harbor;
-        - GRANT ALL PRIVILEGES ON DATABASE registry TO harbor;
         - GRANT ALL PRIVILEGES ON DATABASE clair to harbor;
