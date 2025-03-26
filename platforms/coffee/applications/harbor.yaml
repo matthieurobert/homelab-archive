@@ -17,6 +17,10 @@ spec:
     helm:
       valuesObject:
         expose:
+          tls:
+            certSource: secret
+            secret:
+              secretName: coffee-mrobert-fr-tls
           ingress:
             hosts:
               core: harbor.coffee.mrobert.fr
