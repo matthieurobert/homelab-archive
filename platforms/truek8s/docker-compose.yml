@@ -67,6 +67,7 @@ configs:
                 values: |
                   infrastructure: proxmox
                   ipam: in-cluster
+                  addon: helm
                   controlPlane: talos
                   bootstrap: talos
                   configSecret:
