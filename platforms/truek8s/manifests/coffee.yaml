@@ -1,7 +1,7 @@
 apiVersion: infrastructure.cluster.x-k8s.io/v1alpha1
 kind: ProxmoxCluster
 metadata:
-  name: proxmox-cluster
+  name: coffee-cluster
   namespace: default
 spec:
   schedulerHints:
@@ -21,7 +21,7 @@ spec:
 apiVersion: infrastructure.cluster.x-k8s.io/v1alpha1
 kind: ProxmoxMachineTemplate
 metadata:
-  name: control-plane-template
+  name: coffe-cp
   namespace: default
 spec:
   template:
@@ -41,20 +41,23 @@ spec:
       numSockets: 1
       sourceNode: "pve"
       templateID: 110
+      tags:
+        - coffee
+        - talos
       checks:
         skipCloudInitStatus: true
 ---
 apiVersion: controlplane.cluster.x-k8s.io/v1alpha3
 kind: TalosControlPlane
 metadata:
-  name: talos-cp
+  name: coffee-cp
 spec:
   version: v1.32.0
   replicas: 1
   infrastructureTemplate:
     kind: ProxmoxMachineTemplate
     apiVersion: infrastructure.cluster.x-k8s.io/v1alpha1
-    name: control-plane-template
+    name: coffe-cp
     namespace: default
   controlPlaneConfig:
     controlplane:
@@ -78,22 +81,62 @@ spec:
                 dhcp: false
                 vip:
                   ip: 192.168.1.220
+          - op: add
+            path: /machine/kubelet/extraMounts
+            value:
+              - destination: /var/openebs
+                type: bind
+                source: /var/openebs
+                options:
+                  - bind
+                  - rshared
+                  - rw
+          - op: add
+            path: /cluster/extraManifests
+            value:
+              - https://raw.githubusercontent.com/alex1989hu/kubelet-serving-cert-approver/main/deploy/standalone-install.yaml
+              - https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+          - op: add
+            path: /machine/kubelet/extraArgs
+            value:
+              rotate-server-certificates: true
           - op: replace
             path: /cluster/allowSchedulingOnControlPlanes
             value:
               true
 ---
+apiVersion: addons.cluster.x-k8s.io/v1alpha1
+kind: HelmChartProxy
+metadata:
+  name: argocd
+spec:
+  clusterSelector:
+    matchLabels:
+      argoCDChart: enabled
+  repoURL: https://argoproj.github.io/argo-helm
+  chartName: argo-cd
+  namespace: argocd
+  releaseName: argocd
+  options:
+    waitForJobs: true
+    wait: true
+    timeout: 5m
+    install:
+      createNamespace: true
+---
 apiVersion: cluster.x-k8s.io/v1beta1
 kind: Cluster
 metadata:
-  name: coffee-cluster
+  name: coffee
   namespace: default
+  labels:
+    argoCDChart: enabled
 spec:
   controlPlaneRef:
     apiVersion: controlplane.cluster.x-k8s.io/v1alpha3
     kind: TalosControlPlane
-    name: talos-cp # Existe pas encore
+    name: coffee-cp
   infrastructureRef:
     apiVersion: infrastructure.cluster.x-k8s.io/v1alpha1
     kind: ProxmoxCluster
-    name: proxmox-cluster
+    name: coffee-cluster
