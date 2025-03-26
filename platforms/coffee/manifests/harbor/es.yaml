@@ -1,0 +1,37 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: harbor-bucket-credentials
+  namespace: harbor
+spec:
+  secretStoreRef:
+    name: k8s-vault-store
+    kind: ClusterSecretStore
+  target:
+    template:
+      engineVersion: v2
+      data:
+        REGISTRY_STORAGE_S3_ACCESSKEY: "{{ .accessKey }}"
+        REGISTRY_STORAGE_S3_SECRETKEY: "{{ .secretKey }}" 
+  data:
+    - secretKey: secretKey
+      remoteRef:
+        key: harbor-bucket-credentials
+        property: secretKey
+    - secretKey: accessKey
+      remoteRef:
+        key: harbor-bucket-credentials
+        property: accessKey
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: creds-harbor
+  namespace: harbor
+spec:
+  secretStoreRef:
+    name: k8s-vault-store
+    kind: ClusterSecretStore
+  dataFrom:
+    - extract:
+        key: cnpg-harbor

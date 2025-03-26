@@ -32,12 +32,26 @@ spec:
             jobservice:
               jobLog:
                 storageClass: openebs-hostpath
-            database:
-              storageClass: openebs-hostpath
+            # database:
+            #   storageClass: openebs-hostpath
             redis:
               storageClass: openebs-hostpath
             trivy:
               storageClass: openebs-hostpath
+            imageChartStorage:
+              type: s3
+              s3:
+                existingSecret: harbor-bucket-credentials
+                bucket: harbor
+                regionendpoint: https://minio.minio.svc.cluster.local
+                region: us-east-1
+                skipverify: true
+        database:
+          type: external
+          external:
+            host: "harbor-cluster-rw"
+            username: "harbor"
+            existingSecret: creds-harbor
   syncPolicy:
     automated: {}
     syncOptions:
