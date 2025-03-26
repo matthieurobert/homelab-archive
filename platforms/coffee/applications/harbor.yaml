@@ -25,6 +25,7 @@ spec:
               cert-manager.io/cluster-issuer: letsencrypt-prod
               external-dns.alpha.kubernetes.io/hostname: harbor.coffee.mrobert.fr
         externalURL: https://harbor.coffee.mrobert.fr
+        existingSecretAdminPassword: harbor-admin
         persistence:
           persistentVolumeClaim:
             registry:
