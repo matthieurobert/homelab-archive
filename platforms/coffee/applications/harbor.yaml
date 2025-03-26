@@ -10,8 +10,8 @@ spec:
     namespace: harbor
     server: https://kubernetes.default.svc
   project: default
-  source:
-    repoURL: https://helm.goharbor.io
+  sources:
+  - repoURL: https://helm.goharbor.io
     chart: harbor
     targetRevision: v1.16.2
     helm:
@@ -52,6 +52,9 @@ spec:
             host: "harbor-cluster-rw"
             username: "harbor"
             existingSecret: creds-harbor
+  - path: platforms/coffee/manifests/harbor
+    repoURL: https://github.com/matthieurobert/homelab.git
+    targetRevision: main
   syncPolicy:
     automated: {}
     syncOptions:
