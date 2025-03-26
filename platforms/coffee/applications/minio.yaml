@@ -1,0 +1,90 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minio-operator
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: minio-operator
+  source:
+    repoURL: https://operator.min.io/
+    targetRevision: 7.0.1
+    chart: operator
+    helm:
+      valuesObject:
+        operator:
+          replicaCount: 1
+  syncPolicy:
+    syncOptions:
+    - FailOnSharedResource=true
+    - CreateNamespace=true
+    - ServerSideApply=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minio
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: minio
+  sources:
+  - repoURL: https://operator.min.io/
+    targetRevision: 7.0.1
+    chart: tenant
+    helm:
+      valuesObject:
+        tenant:
+          name: master
+          configuration:
+            name: minio-config
+          existingSecret: true
+          pools:
+            - servers: 1
+              name: pool-0
+              volumesPerServer: 1
+              size: 50Gi
+              storageClassName: openebs-hostpath
+          metrics:
+            enabled: true
+          buckets:
+            - name: thanos
+        
+        ingress:
+          api: 
+            enabled: false
+            ingressClassName: nginx
+            annotations:
+              cert-manager.io/cluster-issuer: letsencrypt-prod
+              external-dns.alpha.kubernetes.io/hostname: minio.coffee.mrobert.fr
+            tls:
+              - hosts:
+                - minio.coffee.mrobert.fr
+                secretName: minio.coffee.mrobert.fr-tls 
+            host: minio.coffee.mrobert.fr
+          console:
+            enabled: true
+            ingressClassName: nginx
+            annotations:
+              cert-manager.io/cluster-issuer: letsencrypt-prod
+              nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+              nginx.ingress.kubernetes.io/rewrite-target: /
+              nginx.ingress.kubernetes.io/proxy-body-size: "0"
+              external-dns.alpha.kubernetes.io/hostname: minioconsole.coffee.mrobert.fr
+            tls:
+              - hosts:
+                - minioconsole.coffee.mrobert.fr
+                secretName: minioconsole.coffee.mrobert.fr-tls 
+            host: minioconsole.coffee.mrobert.fr
+  - path: platforms/coffee/manifests/minio
+    repoURL: https://github.com/matthieurobert/homelab.git
+    targetRevision: main
+  syncPolicy:
+    syncOptions:
+    - FailOnSharedResource=true
+    - ServerSideApply=true
+    - CreateNamespace=true

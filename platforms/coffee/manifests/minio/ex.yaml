@@ -1,0 +1,25 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: minio-config
+  namespace: minio
+spec:
+  secretStoreRef:
+    name: k8s-vault-store
+    kind: ClusterSecretStore
+  target:
+    template:
+      engineVersion: v2
+      data:
+        config.env: |-
+          export MINIO_ROOT_USER={{ .username }}
+          export MINIO_ROOT_PASSWORD={{ .password }}
+  data:
+    - secretKey: password
+      remoteRef:
+        key: minio
+        property: password
+    - secretKey: username
+      remoteRef:
+        key: minio
+        property: username
